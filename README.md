@@ -135,9 +135,9 @@ Example registration payload:
 | Area | Endpoints |
 |---|---|
 | Authentication | `POST /api/auth/register`, `POST /api/auth/login` |
-| Profile | `GET /api/profile`, `PUT /api/profile` |
-| Reports | `GET/POST /api/reports`, `GET /api/reports/my-reports`, `POST /api/reports/:id/confirm` |
-| Tips | `GET /api/tips`, `GET/POST/DELETE /api/tips` routes where authorized |
+| Profile | `GET /api/profile`, `PUT /api/profile`, `DELETE /api/profile` |
+| Reports | `GET/POST /api/reports`, `GET /api/reports/my-reports`, `POST /api/reports/:id/confirm`, `DELETE /api/reports/:id` for owned reports |
+| Tips | `GET /api/tips`, `GET /api/tips/bookmarks`, `POST /api/tips/:id/bookmark`, `DELETE /api/tips/:id/bookmark` |
 | Admin | `GET /api/admin/stats`, `/api/admin/users`, `/api/admin/reports`, report and tip management |
 
 Protected endpoints require:
