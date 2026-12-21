@@ -2,6 +2,7 @@
 const pool = require("../config/db");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const getJwtSecret = require("../config/jwt");
 
 // Register a new user
 exports.register = async (req, res) => {
@@ -117,7 +118,7 @@ exports.login = async (req, res) => {
                 id: user.id,
                 role: user.role
             },
-            process.env.JWT_SECRET,
+            getJwtSecret(),
             { expiresIn: "24h", algorithm: "HS256" }
         );
 
