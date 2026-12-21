@@ -34,6 +34,22 @@ app.use(cors({
 }));
 app.use(express.json());
 
+// API router status and endpoint discovery
+app.get("/api", (req, res) => {
+    res.json({
+        message: "GridWatch GH API",
+        routes: {
+            health: "/",
+            database: "/api/test-db",
+            authentication: "/api/auth",
+            profile: "/api/profile",
+            reports: "/api/reports",
+            tips: "/api/tips",
+            admin: "/api/admin"
+        }
+    });
+});
+
 // Home endpoint
 app.get("/", (req, res) => {
     res.json({

@@ -14,6 +14,7 @@ Main API areas include authentication, reports, profiles, tips, and admin manage
 | Frontend | GitHub Pages | https://jopy55522.github.io/GridWatch-GHfrontend/ |
 
 The API root endpoint is `/`. Database status is available at `/api/test-db`.
+API route discovery is available at `/api`.
 
 ## Login Details
 
