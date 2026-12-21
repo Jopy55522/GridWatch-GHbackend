@@ -18,7 +18,7 @@ API route discovery is available at `/api`.
 
 ## Login Details
 
-No demo account is included in the source code. Create an account through `POST /api/auth/register`, then authenticate with `POST /api/auth/login`.
+No permanent demo account is included in the source code or database. Create an account through `POST /api/auth/register`, then authenticate with `POST /api/auth/login`.
 
 Example registration payload:
 
@@ -150,8 +150,8 @@ Authorization: Bearer <jwt-token>
 
 | AI tool | Tasks performed | Human verification or modifications |
 |---|---|---|
-| GitHub Copilot / Copilot SDK | Assisted with README structure, project setup documentation, API and database setup descriptions. | The project owner should verify environment variables, database initialization, live endpoints, credentials, and feature status on Render. |
+| GitHub Copilot / Copilot SDK | Assisted with README structure, project setup documentation, API routing, CORS configuration, database setup, authentication fixes, and mock-test cleanup. | I verified live API routing, database connectivity, authentication, profile updates, report operations, bookmark operations, role restrictions, and cleanup behavior. |
 
 ### Personal Reflection
 
-I reviewed the backend routes and database initialization flow before documenting the setup. The database URL and JWT secret should remain private environment variables, and the project owner should test database initialization and authentication against their own PostgreSQL instance.
+I resolved JWT inconsistency by centralizing secret resolution for token creation and verification. I also added and tested account and owned-report cleanup routes for disposable validation. The database URL and JWT secret remain private environment variables and must not be committed.
