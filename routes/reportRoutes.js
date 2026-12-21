@@ -28,6 +28,12 @@ router.get(
     reportController.getMyReports
 );
 
+router.delete(
+    "/:id",
+    authenticateToken,
+    reportController.deleteMyReport
+);
+
 router.post(
     "/:id/confirm",
     authenticateToken,

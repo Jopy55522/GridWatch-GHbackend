@@ -9,4 +9,6 @@ router.get("/", authenticateToken, profileController.getProfile);
 
 router.put("/", authenticateToken, profileController.updateProfile);
 
+router.delete("/", authenticateToken, profileController.deleteProfile);
+
 module.exports = router;
