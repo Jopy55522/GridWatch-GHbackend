@@ -64,6 +64,7 @@ exports.updateProfile = async (req, res) => {
             "Generator",
             "Solar",
             "Inverter",
+            "Power Bank",
             "Other"
         ];
 

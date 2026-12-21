@@ -26,7 +26,13 @@ exports.getStats = async (req, res) => {
                     AS total_tips,
 
                 (SELECT COUNT(*)::int FROM confirmations)
-                    AS total_confirmations
+                    AS total_confirmations,
+
+                (SELECT COUNT(DISTINCT LOWER(TRIM(area)))::int
+                 FROM reports
+                 WHERE status = 'Outage'
+                 AND created_at >= NOW() - INTERVAL '24 hours')
+                    AS active_outage_areas
         `);
 
         res.json(result.rows[0]);
@@ -244,6 +250,82 @@ exports.createTip = async (req, res) => {
 
         res.status(500).json({
             message: "Failed to publish safety tip"
+        });
+    }
+};
+
+
+// Update an existing safety tip
+exports.updateTip = async (req, res) => {
+
+    try {
+
+        const tipId = Number(req.params.id);
+        const {
+            title,
+            content,
+            category,
+            is_official
+        } = req.body;
+
+        const allowedCategories = [
+            "Power Outages",
+            "Electrical Safety",
+            "Backup Power",
+            "Energy Saving"
+        ];
+
+        if (
+            !Number.isSafeInteger(tipId) ||
+            tipId <= 0 ||
+            typeof title !== "string" ||
+            !title.trim() ||
+            title.length > 200 ||
+            typeof content !== "string" ||
+            !content.trim() ||
+            content.length > 5000 ||
+            !allowedCategories.includes(category) ||
+            typeof is_official !== "boolean"
+        ) {
+            return res.status(400).json({
+                message: "Please provide valid tip details"
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE tips
+             SET title = $1,
+                 content = $2,
+                 category = $3,
+                 is_official = $4
+             WHERE id = $5
+             RETURNING *`,
+            [
+                title.trim(),
+                content.trim(),
+                category,
+                is_official,
+                tipId
+            ]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Safety tip not found"
+            });
+        }
+
+        res.json({
+            message: "Safety tip updated successfully",
+            tip: result.rows[0]
+        });
+
+    } catch (error) {
+
+        console.error(error.message);
+
+        res.status(500).json({
+            message: "Failed to update safety tip"
         });
     }
 };

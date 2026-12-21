@@ -10,8 +10,8 @@ Main API areas include authentication, reports, profiles, tips, and admin manage
 
 | Service | Platform | URL |
 |---|---|---|
-| Backend API | Render | **To be added** |
-| Frontend | GitHub Pages | **To be added** |
+| Backend API | Render | https://gridwatch-ghbackend.onrender.com |
+| Frontend | GitHub Pages | https://jopy55522.github.io/GridWatch-GHfrontend/ |
 
 The API root endpoint is `/`. Database status is available at `/api/test-db`.
 
@@ -50,6 +50,8 @@ Example registration payload:
 - [x] Admin user and report management
 - [x] Admin report verification
 - [x] Admin safety-tip management
+- [x] Admin safety-tip editing
+- [x] Active outage-area metrics
 - [x] CORS support
 
 ## Installation Instructions

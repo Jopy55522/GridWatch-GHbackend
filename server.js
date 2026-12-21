@@ -16,7 +16,22 @@ const tipsRoutes = require("./routes/tipsRoutes");
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "https://jopy55522.github.io"
+];
+
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+            return;
+        }
+
+        callback(null, false);
+    }
+}));
 app.use(express.json());
 
 // Home endpoint

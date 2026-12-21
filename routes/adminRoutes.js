@@ -48,6 +48,11 @@ router.post(
     adminController.createTip
 );
 
+router.put(
+    "/tips/:id",
+    adminController.updateTip
+);
+
 router.delete(
     "/tips/:id",
     adminController.deleteTip
